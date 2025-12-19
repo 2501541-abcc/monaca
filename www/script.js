@@ -17,3 +17,20 @@ function isValidPassword(password) {
   // パスワードの妥当性を返す
   return hasUpperCase && hasLowerCase && hasNumber && password.length >= 8;
 }
+function initialize() {
+  let btn = document.getElementById("signupButton");
+
+  btn.addEventListener("click", function () {
+    let passwordValue = document.getElementById("password").value;
+    if (isValidPassword(passwordValue)) {
+      alert("登録が完了しました！");
+    } else {
+      let message = "パスワードが無効です。\n" +
+                    "- 英字の大文字・小文字を含む\n" +
+                    "- 数字を含む\n" +
+                    "- 8文字以上であることを確認してください";
+      alert(message);
+    }
+  });
+}
+window.onload = initialize;
